@@ -1,0 +1,205 @@
+{
+  "name": "ai-engineering-skills",
+  "version": "1.0.0",
+  "repository": "https://github.com/suhas6767nn67-commits/ai-engineering-skills",
+  "license": "MIT",
+  "count": 28,
+  "skills": [
+    {
+      "name": "agent-orchestration",
+      "category": "Agents",
+      "path": "./skills/agent-orchestration/SKILL.md",
+      "license": "MIT",
+      "description": "Coordinates durable multi-step workflows, specialist sub-agents, cross-service agent handoffs (A2A protocol), persistent execution state, and crash recovery (e.g., Temporal, durable graph runners). Use when orchestrating multi-agent systems or long-running reliable AI workflows. Do NOT use for a single small tool loop (use ai-agents) or generic LangGraph API questions (use using-langchain)."
+    },
+    {
+      "name": "ai-agents",
+      "category": "Agents",
+      "path": "./skills/ai-agents/SKILL.md",
+      "license": "MIT",
+      "description": "Designs and implements a single bounded autonomous agent loop\u2014reasoning, tool selection, observation handling, explicit stopping conditions, token/cost caps, and MCP integration. Use when building a standalone tool-using agent without multi-agent or cross-service workflow orchestration. Do NOT use for durable multi-agent/A2A/Temporal workflows (use agent-orchestration) or tool RPC schema design (use tool-calling)."
+    },
+    {
+      "name": "ai-infrastructure",
+      "category": "Infrastructure",
+      "path": "./skills/ai-infrastructure/SKILL.md",
+      "license": "MIT",
+      "description": "Designs, deploys, scales, and load-balances self-hosted AI and LLM model serving infrastructure on containers and Kubernetes\u2014including vLLM Production Stack, Gateway API Inference Extension, KServe, KubeRay, and NVIDIA Triton. Use when deploying GPU workloads, Helm charts, prefix-aware routers, or autoscaling clusters. Do NOT use for single-node prompt/KV tuning (use latency-optimization) or cloud API client code (use calling-llm-apis)."
+    },
+    {
+      "name": "building-chatbots",
+      "category": "LLM Interface",
+      "path": "./skills/building-chatbots/SKILL.md",
+      "license": "MIT",
+      "description": "Designs and implements conversational web/app interfaces, thread and message state machines, token streaming rendering, cancellation/retry UX, and rich tool-call displays. Use when building chat frontends (e.g., React/assistant-ui, Vercel AI SDK UI hooks, Chainlit) or chat session persistence APIs. Do NOT use for backend agent loops (use ai-agents) or API client wrappers (use calling-llm-apis)."
+    },
+    {
+      "name": "calling-llm-apis",
+      "category": "LLM Interface",
+      "path": "./skills/calling-llm-apis/SKILL.md",
+      "license": "MIT",
+      "description": "Implements vendor-neutral HTTP and SDK clients, streaming handlers, authentication, and normalized error/usage extraction for LLM provider APIs. Use when integrating OpenAI-compatible, Anthropic, Gemini, or gateway API endpoints into application code. Do NOT use for dynamic multi-model routing policies (use model-routing), retry/circuit-breaker topologies (use reliability-engineering), or chat UI rendering (use building-chatbots)."
+    },
+    {
+      "name": "cicd-for-ai",
+      "category": "Quality",
+      "path": "./skills/cicd-for-ai/SKILL.md",
+      "license": "MIT",
+      "description": "Wires automated CI/CD evaluation gates, PR regression diffs, flake-tolerant repeated runs, prompt/dataset/model versioning, and staged promotion into pipelines (e.g., GitHub Actions, promptfoo-action, DVC, CML). Use when automating AI tests on pull requests or building reproducible ML/AI release pipelines. Do NOT use for designing eval metrics/datasets (use model-evaluation) or live prod drift monitoring (use production-monitoring)."
+    },
+    {
+      "name": "context-engineering",
+      "category": "Context",
+      "path": "./skills/context-engineering/SKILL.md",
+      "license": "MIT",
+      "description": "Curates, serializes, budgets, orders, compacts, and retrieves runtime context\u2014conversation history, tool traces, retrieved snippets, and persistent memory\u2014inside an LLM's finite attention window on every turn. Use when fixing context rot, lost-in-the-middle errors, token bloat, or designing agent memory layers. Do NOT use for static prompt wording (use prompt-engineering) or document search ranking (use retrieval-engineering)."
+    },
+    {
+      "name": "cost-optimization",
+      "category": "Economics",
+      "path": "./skills/cost-optimization/SKILL.md",
+      "license": "MIT",
+      "description": "Reduces AI unit economics measured as cost per successful completed task\u2014using token budgets, prompt/KV caching (LMCache, provider prompt caching), semantic response caching (GPTCache), asynchronous batch APIs, and smaller-model cascades. Use when optimizing LLM spend or token budgets. Do NOT use for latency-only profiling (use latency-optimization) or dynamic routing rules (use model-routing)."
+    },
+    {
+      "name": "data-governance",
+      "category": "Governance",
+      "path": "./skills/data-governance/SKILL.md",
+      "license": "MIT",
+      "description": "Enforces PII detection and redaction, data retention/deletion, source-to-prompt lineage (OpenLineage), policy-as-code authorization (OPA/Rego), and audit trails across AI pipelines and RAG stores. Use when designing privacy, compliance, data classification, or auditability controls for AI systems. Do NOT use for document OCR/chunking ETL (use data-pipelines) or application auth/sandbox/supply-chain hardening (use security)."
+    },
+    {
+      "name": "data-pipelines",
+      "category": "Data",
+      "path": "./skills/data-pipelines/SKILL.md",
+      "license": "MIT",
+      "description": "Builds ingestion, layout-aware document parsing, OCR, cleaning, chunking, deduplication, and metadata enrichment pipelines for unstructured AI data (PDFs, Office docs, HTML, images) before indexing. Use when designing or debugging LLM data ingestion/ETL pipelines (Docling, Unstructured, Ray Data). Do NOT use for vector index tuning (use vector-databases), online hybrid search/reranking (use retrieval-engineering), or PII/lineage policies (use data-governance)."
+    },
+    {
+      "name": "fine-tuning-models",
+      "category": "Customization",
+      "path": "./skills/fine-tuning-models/SKILL.md",
+      "license": "MIT",
+      "description": "Guides dataset curation, SFT/DPO formatting, and parameter-efficient fine-tuning (LoRA/QLoRA) using PEFT, TRL, or Axolotl when prompting and retrieval fall short on format, style, or latency. Use when planning, configuring, or validating model fine-tuning runs. Do NOT use for knowledge injection of frequently changing facts (use rag-basics or retrieval-engineering) or prompt optimization (use prompt-engineering)."
+    },
+    {
+      "name": "guardrails-safety",
+      "category": "Safety",
+      "path": "./skills/guardrails-safety/SKILL.md",
+      "license": "MIT",
+      "description": "Implements programmable input/output safety guardrails, direct and indirect prompt-injection defenses (OWASP LLM01:2025), content/topic filters, and automated adversarial red-teaming (e.g., NeMo Guardrails, LLM Guard, garak). Use when mitigating prompt injection, jailbreaks, unsafe outputs, or policy violations. Do NOT use for IAM/OAuth/sandboxing/supply-chain hardening (use security) or PII lineage/retention policies (use data-governance)."
+    },
+    {
+      "name": "human-in-the-loop",
+      "category": "Governance",
+      "path": "./skills/human-in-the-loop/SKILL.md",
+      "license": "MIT",
+      "description": "Designs asynchronous human approval gates, edit/reject interrupts, escalation queues, durable pause-and-resume webhooks, and human review/annotation workflows for AI agents. Use when protecting irreversible side effects or collecting structured human judgments (12-Factor Agents Factor 7, LangGraph interrupts, HumanLayer, Label Studio). Do NOT use for general chat UI layout (use building-chatbots) or general agent loops (use ai-agents)."
+    },
+    {
+      "name": "latency-optimization",
+      "category": "Performance",
+      "path": "./skills/latency-optimization/SKILL.md",
+      "license": "MIT",
+      "description": "Reduces LLM inference and application latency by optimizing prefill (TTFT) and decode (TPOT) separately\u2014using automatic prefix caching (with safe sha256_cbor hashing and cache_salt isolation), FlashAttention, PagedAttention, speculative decoding, streaming, and parallel execution. Use when profiling or accelerating slow AI endpoints. Do NOT use for cost-only token budgets (use cost-optimization) or Kubernetes cluster autoscaling (use ai-infrastructure)."
+    },
+    {
+      "name": "model-evaluation",
+      "category": "Quality",
+      "path": "./skills/model-evaluation/SKILL.md",
+      "license": "MIT",
+      "description": "Designs offline and online evaluation suites\u2014curated golden datasets, deterministic code assertions, component-level RAG metrics (faithfulness, context precision/recall), calibrated LLM-as-a-judge rubrics, and systematic error analysis (e.g., Promptfoo, Ragas, DeepEval, Inspect AI). Use when measuring AI quality, accuracy, relevance, or task success. Do NOT use for CI/CD PR gate wiring (use cicd-for-ai) or live drift alerting (use production-monitoring)."
+    },
+    {
+      "name": "model-routing",
+      "category": "Economics",
+      "path": "./skills/model-routing/SKILL.md",
+      "license": "MIT",
+      "description": "Designs and configures dynamic model and provider routing\u2014separating capability-tier selection (strong vs. fast/cheap models, RouteLLM, semantic routers) from endpoint/provider routing (latency, SLA, cache warmth, cost, failover via LiteLLM/OpenRouter/Portkey). Use when routing requests across multiple LLMs or providers. Do NOT use for single-provider SDK integration (use calling-llm-apis) or general cost/caching budgets (use cost-optimization)."
+    },
+    {
+      "name": "observability",
+      "category": "Operations",
+      "path": "./skills/observability/SKILL.md",
+      "license": "MIT",
+      "description": "Instruments distributed traces, spans, token/cache/reasoning metrics, and structured events for AI apps using vendor-neutral OpenTelemetry GenAI semantic conventions (gen_ai.*) or OpenInference over OTLP (e.g., OpenLLMetry, Langfuse). Use when adding tracing, prompt/tool/token logging, or telemetry schemas. Do NOT use for live drift detection and incident alerting (use production-monitoring) or offline eval grading (use model-evaluation)."
+    },
+    {
+      "name": "production-monitoring",
+      "category": "Operations",
+      "path": "./skills/production-monitoring/SKILL.md",
+      "license": "MIT",
+      "description": "Detects live post-deployment AI failures\u2014input/embedding drift, retrieval hit degradation, refusal/error spikes, quality regressions via sampled online evaluations, feedback annotations, and SLO incident alerting (e.g., Evidently, Arize Phoenix). Use when monitoring production AI health and setting alerts. Do NOT use for initial tracing instrumentation (use observability) or offline pre-merge eval suites (use model-evaluation)."
+    },
+    {
+      "name": "prompt-engineering",
+      "category": "LLM Interface",
+      "path": "./skills/prompt-engineering/SKILL.md",
+      "license": "MIT",
+      "description": "Authors, refactors, versions, and compiles system and task prompts as parameterized signatures with testable contracts and few-shot examples. Use when designing or improving prompt instructions, reasoning scaffolds, or DSPy-style prompt optimization. Do NOT use for runtime token/memory packing (use context-engineering), schema-enforced parsing (use structured-outputs), or evaluation harness design (use model-evaluation)."
+    },
+    {
+      "name": "rag-basics",
+      "category": "Retrieval",
+      "path": "./skills/rag-basics/SKILL.md",
+      "license": "MIT",
+      "description": "Stands up a clean, grounded baseline Retrieval-Augmented Generation (RAG) pipeline\u2014embed, store, retrieve, ground prompt, and emit verifiable citations\u2014for initial document Q&A prototypes and MVPs. Use when building a first end-to-end RAG flow from scratch. Do NOT use for advanced hybrid search/RRF/reranking (use retrieval-engineering), document layout/OCR ETL (use data-pipelines), or RAG evaluation suites (use model-evaluation)."
+    },
+    {
+      "name": "reliability-engineering",
+      "category": "Resilience",
+      "path": "./skills/reliability-engineering/SKILL.md",
+      "license": "MIT",
+      "description": "Implements fault-tolerance patterns for probabilistic and rate-limited AI dependencies\u2014bounded timeouts, capped exponential backoff with jitter, circuit breakers, bulkheads, retry budgets, load shedding, and graceful fallbacks (e.g., Tenacity, Resilience4j, Envoy / Agent Router). Use when hardening AI services against outages and cascading failures. Do NOT use for capability/tier routing (use model-routing) or K8s deployment manifests (use ai-infrastructure)."
+    },
+    {
+      "name": "retrieval-engineering",
+      "category": "Retrieval",
+      "path": "./skills/retrieval-engineering/SKILL.md",
+      "license": "MIT",
+      "description": "Upgrades search and RAG retrieval quality using hybrid lexical+dense search, Reciprocal Rank Fusion (RRF), ACL and metadata pre-filtering, query rewriting/expansion, multi-stage cross-encoder reranking, and retrieval telemetry. Use when optimizing recall, MRR, NDCG, or exact-match/semantic trade-offs. Do NOT use for raw doc parsing (use data-pipelines), vector DB ops/sizing (use vector-databases), or first-pass MVP RAG (use rag-basics)."
+    },
+    {
+      "name": "security",
+      "category": "Safety",
+      "path": "./skills/security/SKILL.md",
+      "license": "MIT",
+      "description": "Hardens AI system infrastructure and execution boundaries\u2014authentication and authorization (OAuth 2.1, MCP Enterprise-Managed Auth, DPoP, Workload Identity), secrets management, isolated micro-VM sandboxing (e.g., E2B), supply-chain checks (OpenSSF Scorecard), and threat modeling (MITRE ATLAS). Use when securing agent runtime boundaries, auth flows, code execution, or dependencies. Do NOT use for prompt-injection/content rails (use guardrails-safety) or PII redaction/lineage (use data-governance)."
+    },
+    {
+      "name": "structured-outputs",
+      "category": "Contracts",
+      "path": "./skills/structured-outputs/SKILL.md",
+      "license": "MIT",
+      "description": "Enforces strict JSON Schema or grammar-constrained generation and client-side semantic validation on LLM outputs. Use when implementing reliable JSON extraction, Pydantic/Zod contracts, or constrained decoding engines (XGrammar, Outlines, Instructor). Do NOT use for designing external tool RPC interfaces and permissions (use tool-calling) or general prompt wording (use prompt-engineering)."
+    },
+    {
+      "name": "system-design",
+      "category": "Architecture",
+      "path": "./skills/system-design/SKILL.md",
+      "license": "MIT",
+      "description": "Architects end-to-end scalable AI products and platforms\u2014deciding deterministic vs. LLM vs. agent boundaries, buy-vs-build, defensive UX, feedback flywheels, SLA/latency/cost budgets, failure domains, and rollout strategy. Use for high-level AI architecture reviews, RFCs, and system design trade-offs. Do NOT use for low-level tuning of one narrow subsystem (delegate to retrieval-engineering, model-routing, ai-infrastructure, etc.)."
+    },
+    {
+      "name": "tool-calling",
+      "category": "Contracts",
+      "path": "./skills/tool-calling/SKILL.md",
+      "license": "MIT",
+      "description": "Designs and validates external tool RPC contracts\u2014including MCP tools, strict input/output schemas, permissions, idempotency, bounded retries, and structured error envelopes\u2014exposed to an LLM or agent. Use when authoring or hardening tool definitions or MCP servers. Do NOT use for general JSON output extraction (use structured-outputs) or multi-agent workflow orchestration (use agent-orchestration)."
+    },
+    {
+      "name": "using-langchain",
+      "category": "LLM Interface",
+      "path": "./skills/using-langchain/SKILL.md",
+      "license": "MIT",
+      "description": "Guides safe, maintainable engineering inside LangChain and LangGraph codebases\u2014choosing explicit state graphs, checkpointers, and typed state over opaque chains, and knowing when to replace framework wrappers with plain code. Use when modifying or reviewing existing LangChain/LangGraph apps or migrating legacy chains to LangGraph. Do NOT use for generic single-agent loops (use ai-agents) or framework-agnostic durable orchestration (use agent-orchestration)."
+    },
+    {
+      "name": "vector-databases",
+      "category": "Data",
+      "path": "./skills/vector-databases/SKILL.md",
+      "license": "MIT",
+      "description": "Selects, provisions, schemas, indexes (HNSW, IVF, quantization), migrates, and tunes vector databases such as pgvector and Qdrant. Use when choosing a vector store, tuning ANN parameters (M, ef_construction, ef_search), sizing memory/disk, or designing zero-downtime embedding migrations. Do NOT use for document parsing/chunking (use data-pipelines) or hybrid search ranking logic (use retrieval-engineering)."
+    }
+  ]
+}

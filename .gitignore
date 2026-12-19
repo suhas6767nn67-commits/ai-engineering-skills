@@ -1,0 +1,15 @@
+# Temporary staged study sources & fetched doc cache (do not publish)
+sources/
+
+# Internal planning, audit & blueprint docs generated during build
+ai-engineering-reference-map.md
+ai-engineering-audit.md
+ai-engineering-skill-blueprints.md
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+.env
+.env.*

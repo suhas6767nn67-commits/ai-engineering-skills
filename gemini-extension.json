@@ -1,0 +1,7 @@
+{
+  "name": "ai-engineering-skills",
+  "version": "1.0.0",
+  "description": "28 production-grade, portable Agent Skills (SKILL.md) covering LLM interfaces, RAG, context engineering, orchestration, evals, security, and AI infrastructure.",
+  "contextFileName": "GEMINI.md",
+  "skills": "./skills"
+}

@@ -1,0 +1,21 @@
+{
+  "name": "ai-engineering-skills",
+  "version": "1.0.0",
+  "description": "28 production-grade, portable Agent Skills (SKILL.md) covering LLM interfaces, RAG, context engineering, orchestration, evals, security, and AI infrastructure.",
+  "author": {
+    "name": "suhas6767nn67-commits",
+    "url": "https://github.com/suhas6767nn67-commits"
+  },
+  "homepage": "https://github.com/suhas6767nn67-commits/ai-engineering-skills",
+  "repository": "https://github.com/suhas6767nn67-commits/ai-engineering-skills",
+  "license": "MIT",
+  "skills": "./skills",
+  "keywords": [
+    "agent-skills",
+    "skill-md",
+    "ai-engineering",
+    "mcp",
+    "llm-engineering",
+    "claude-code"
+  ]
+}
