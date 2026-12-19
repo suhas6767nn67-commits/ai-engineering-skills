@@ -177,7 +177,7 @@ def main() -> int:
         errors.append("skills.json: missing root machine-readable catalog")
     else:
         try:
-            catalog = json.loads(SKILLS_JSON.read_text(encoding="utf-8"))
+            catalog = json.loads(SKILLS_JSON.read_text(encoding="utf-8-sig"))
         except json.JSONDecodeError as exc:
             errors.append(f"skills.json: invalid JSON ({exc})")
             catalog = None
@@ -220,7 +220,7 @@ def main() -> int:
     if not TRIGGER_CASES.is_file():
         errors.append("evals/trigger_cases.jsonl: missing trigger evaluation fixture")
     else:
-        for lineno, raw_line in enumerate(TRIGGER_CASES.read_text(encoding="utf-8").splitlines(), start=1):
+        for lineno, raw_line in enumerate(TRIGGER_CASES.read_text(encoding="utf-8-sig").splitlines(), start=1):
             raw_line = raw_line.strip()
             if not raw_line:
                 continue

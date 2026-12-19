@@ -1,5 +1,23 @@
 # Release Notes
 
+## v1.1.1 — UTF-8 BOM Fix & Live Field Proof Report
+
+Patch release fixing a real cross-platform bug uncovered during live isolated field testing (see [`evals/field-proof-v1.1.0.md`](./evals/field-proof-v1.1.0.md), **4 / 4 un-hinted subagent sessions PASSED**).
+
+### Fixed
+- Switched JSON/JSONL file reads from `encoding="utf-8"` to `encoding="utf-8-sig"` across:
+  - `skills/retrieval-engineering/scripts/eval_retrieval.py`
+  - `skills/cost-optimization/scripts/calc_unit_cost.py` (`--traces`, `--pricing`, `--compare`)
+  - `skills/fine-tuning-models/scripts/validate_dataset.py`
+  - `scripts/validate_skills.py` (`skills.json`, `evals/trigger_cases.jsonl`)
+  Prevents `Unexpected UTF-8 BOM` crashes on valid JSON/JSONL files written by PowerShell 5.1 / Windows tools.
+
+### Added
+- `evals/field-proof-v1.1.0.md` — full unvarnished report of 4 parallel zero-context sandbox field tests (`retrieval-engineering`, `cost-optimization`, `tool-calling` + `observability`, `guardrails-safety`).
+- `test_utf8_bom_inputs_supported` regression test in `tests/test_scripts.py` covering `eval_retrieval.py`, `calc_unit_cost.py`, and `validate_dataset.py`.
+
+---
+
 ## v1.1.0 — Executable Scripts, Asset Packs, Trigger Evals & Hardened CI
 
 Upgrades `ai-engineering-skills` from pure checklists/references to **executable, tested agent skills** with zero external dependencies for every bundled helper script.

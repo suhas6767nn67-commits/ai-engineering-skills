@@ -114,10 +114,10 @@ def main(argv: list[str] | None = None) -> int:
         if not args.pricing.is_file():
             print(f"ERROR: pricing file not found: {args.pricing}", file=sys.stderr)
             return 2
-        pricing.update({k: float(v) for k, v in json.loads(args.pricing.read_text(encoding="utf-8")).items()})
+        pricing.update({k: float(v) for k, v in json.loads(args.pricing.read_text(encoding="utf-8-sig")).items()})
 
     rows: list[dict] = []
-    for lineno, line in enumerate(args.traces.read_text(encoding="utf-8").splitlines(), start=1):
+    for lineno, line in enumerate(args.traces.read_text(encoding="utf-8-sig").splitlines(), start=1):
         line = line.strip()
         if not line:
             continue
@@ -137,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.compare.is_file():
             print(f"ERROR: baseline file not found: {args.compare}", file=sys.stderr)
             return 2
-        baseline = json.loads(args.compare.read_text(encoding="utf-8"))
+        baseline = json.loads(args.compare.read_text(encoding="utf-8-sig"))
         base_cps = float(baseline.get("cost_per_successful_task_usd", 0.0) or 0.0)
         cur_cps = float(summary["cost_per_successful_task_usd"])
         delta = cur_cps - base_cps

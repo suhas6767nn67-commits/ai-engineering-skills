@@ -113,7 +113,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     rows: list[dict] = []
-    for lineno, line in enumerate(args.queries.read_text(encoding="utf-8").splitlines(), start=1):
+    for lineno, line in enumerate(args.queries.read_text(encoding="utf-8-sig").splitlines(), start=1):
         line = line.strip()
         if not line:
             continue

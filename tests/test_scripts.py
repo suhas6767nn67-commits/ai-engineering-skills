@@ -191,6 +191,55 @@ class TestBundledScripts(unittest.TestCase):
             server.server_close()
             thread.join(timeout=2)
 
+    def test_utf8_bom_inputs_supported(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+
+            qfile = tmp_dir / "queries_bom.jsonl"
+            qrow = {"id": "q1", "relevant": ["d1"], "dense": ["d1"], "lexical": ["d1"], "reranked": ["d1"]}
+            qfile.write_text(json.dumps(qrow) + "\n", encoding="utf-8-sig")
+            qproc = subprocess.run(
+                [sys.executable, str(EVAL_RETRIEVAL), "--queries", str(qfile), "--k", "1", "--json"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertEqual(json.loads(qproc.stdout)["results"]["hybrid_rrf"]["recall@1"], 1.0)
+
+            tfile = tmp_dir / "traces_bom.jsonl"
+            bfile = tmp_dir / "baseline_bom.json"
+            pfile = tmp_dir / "pricing_bom.json"
+            trow = {"task_id": "t1", "success": True, "input_tokens": 1000, "output_tokens": 0}
+            tfile.write_text(json.dumps(trow) + "\n", encoding="utf-8-sig")
+            bfile.write_text(json.dumps({"cost_per_successful_task_usd": 0.002}), encoding="utf-8-sig")
+            pfile.write_text(json.dumps({"in": 2.0, "out": 10.0}), encoding="utf-8-sig")
+            cproc = subprocess.run(
+                [
+                    sys.executable, str(CALC_UNIT_COST),
+                    "--traces", str(tfile),
+                    "--pricing", str(pfile),
+                    "--compare", str(bfile),
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            cdata = json.loads(cproc.stdout)
+            self.assertAlmostEqual(cdata["cost_per_successful_task_usd"], 0.002, places=6)
+            self.assertAlmostEqual(cdata["delta_cost_per_success_pct"], 0.0, places=2)
+
+            dfile = tmp_dir / "train_bom.jsonl"
+            drow = {"messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "hello"}]}
+            dfile.write_text(json.dumps(drow) + "\n", encoding="utf-8-sig")
+            dproc = subprocess.run(
+                [sys.executable, str(VALIDATE_DATASET), "--train", str(dfile), "--json"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertTrue(json.loads(dproc.stdout)["ok"])
+
 
 if __name__ == "__main__":
     unittest.main()
