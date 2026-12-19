@@ -62,3 +62,4 @@ make test-json-schemas
 
 ## References
 - [OTel GenAI vs. OpenInference Mapping & Masking Checklist](./references/observability-checklist.md)
+- [Sample OTel GenAI Trace Fixture](./assets/sample_otel_trace.json)

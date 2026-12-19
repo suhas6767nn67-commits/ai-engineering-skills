@@ -62,3 +62,4 @@ python scripts/bench_latency.py --concurrency 16 --requests 200 --warm-prefix
 
 ## References
 - [TTFT vs. TPOT Diagnostic & vLLM Prefix Caching Security Checklist](./references/latency-checklist.md)
+- [Concurrent Latency Benchmark (stdlib)](./scripts/bench_latency.py)

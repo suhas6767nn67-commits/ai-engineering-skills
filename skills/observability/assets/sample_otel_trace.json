@@ -1,0 +1,48 @@
+{
+  "schema_profile": "otel-genai-definition-v2",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "spans": [
+    {
+      "span_id": "00f067aa0ba902b7",
+      "parent_span_id": null,
+      "name": "invoke_agent support_assistant",
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": "support_assistant",
+        "gen_ai.conversation.id": "conv-hashed-91a2",
+        "app.prompt.version": "support-v1.4.0",
+        "app.content_masked": true
+      }
+    },
+    {
+      "span_id": "11a067aa0ba902b8",
+      "parent_span_id": "00f067aa0ba902b7",
+      "name": "retrieval hybrid_docs",
+      "attributes": {
+        "gen_ai.operation.name": "retrieval",
+        "gen_ai.retrieval.documents": [
+          { "id": "doc-limits#section-2", "score": 0.91 },
+          { "id": "doc-sso#section-1", "score": 0.78 }
+        ]
+      }
+    },
+    {
+      "span_id": "22b067aa0ba902b9",
+      "parent_span_id": "00f067aa0ba902b7",
+      "name": "chat pinned-model-snapshot",
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "openai-compatible",
+        "gen_ai.request.model": "pinned-model-2026-01",
+        "gen_ai.response.finish_reasons": ["stop"],
+        "gen_ai.usage.input_tokens": 640,
+        "gen_ai.usage.cache_read.input_tokens": 1200,
+        "gen_ai.usage.cache_write.input_tokens": 0,
+        "gen_ai.usage.output_tokens": 180,
+        "gen_ai.usage.reasoning.output_tokens": 95,
+        "app.router.reason": "standard_tier",
+        "app.router.fallback_triggered": false
+      }
+    }
+  ]
+}

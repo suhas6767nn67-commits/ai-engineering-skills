@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Validate all skills/*/SKILL.md files and skills.json sync for CI checks."""
+"""Validate skills/*/SKILL.md, bundled scripts/assets, skills.json sync, and trigger evals."""
 
 from __future__ import annotations
 
 import json
+import py_compile
 import re
 import sys
 from pathlib import Path
@@ -13,6 +14,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 SKILLS_JSON = REPO_ROOT / "skills.json"
+TRIGGER_CASES = REPO_ROOT / "evals" / "trigger_cases.jsonl"
 
 REQUIRED_SECTIONS = (
     "## When to Use",
@@ -31,6 +33,8 @@ MAX_JACCARD = 0.30
 HARDCODED_PATH_RE = re.compile(r"([A-Za-z]:[\\/]+Users[\\/]|/Users/|/home/)", re.IGNORECASE)
 FRONTMATTER_RE = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n", re.DOTALL)
 REF_LINK_RE = re.compile(r"\(\./(references/[^)#]+)")
+# Match both markdown links (./scripts/foo.py) and bare command refs (scripts/foo.py or assets/bar.yml)
+SUBPATH_REF_RE = re.compile(r"(?<![A-Za-z0-9_/-])(?:\./)?((?:scripts|assets)/[A-Za-z0-9_./-]+\.[A-Za-z0-9]+)")
 
 STOPWORDS = {
     "the", "and", "for", "with", "use", "when", "not", "that", "this", "from",
@@ -58,11 +62,15 @@ def main() -> int:
         print("ERROR: no skill directories found under skills/")
         return 1
 
+    folder_slugs = {p.name for p in skill_dirs}
     errors: list[str] = []
     descriptions: dict[str, str] = {}
     licenses: dict[str, str] = {}
     max_lines_seen = 0
     ref_count = 0
+    script_count = 0
+    asset_count = 0
+    py_compiled = 0
 
     for sdir in skill_dirs:
         slug = sdir.name
@@ -108,6 +116,7 @@ def main() -> int:
             if section not in content:
                 errors.append(f"{slug}: missing required section '{section}'")
 
+        # Check ./references/... links
         ref_links = REF_LINK_RE.findall(content)
         if not ref_links:
             errors.append(f"{slug}: no ./references/... links found")
@@ -124,6 +133,38 @@ def main() -> int:
             else:
                 ref_count += 1
 
+        # Check every scripts/... or assets/... reference inside SKILL.md exists on disk
+        skill_root_resolved = sdir.resolve()
+        seen_subpaths: set[str] = set()
+        for rel in SUBPATH_REF_RE.findall(content):
+            if rel in seen_subpaths:
+                continue
+            seen_subpaths.add(rel)
+            target = (sdir / rel).resolve()
+            try:
+                target.relative_to(skill_root_resolved)
+            except ValueError:
+                errors.append(f"{slug}: path escapes skill directory: {rel}")
+                continue
+            if not target.is_file() or target.stat().st_size == 0:
+                errors.append(f"{slug}: referenced file missing or empty: {rel}")
+            elif rel.startswith("scripts/"):
+                script_count += 1
+            elif rel.startswith("assets/"):
+                asset_count += 1
+
+        # Compile-check all bundled Python scripts inside skills/<slug>/scripts/
+        scripts_dir = sdir / "scripts"
+        if scripts_dir.is_dir():
+            for py_file in sorted(scripts_dir.rglob("*.py")):
+                try:
+                    py_compile.compile(str(py_file), doraise=True)
+                    py_compiled += 1
+                except py_compile.PyCompileError as exc:
+                    rel_p = py_file.relative_to(REPO_ROOT).as_posix()
+                    errors.append(f"{rel_p}: py_compile failed ({exc})")
+
+        # Hardcoded personal path check across all Markdown files in skill folder
         for md_file in sorted(sdir.rglob("*.md")):
             text = md_file.read_text(encoding="utf-8")
             hit = HARDCODED_PATH_RE.search(text)
@@ -156,7 +197,6 @@ def main() -> int:
                     errors.append(f"skills.json: duplicate entry {ename!r}")
                 by_name[ename] = entry
 
-            folder_slugs = {p.name for p in skill_dirs}
             json_slugs = set(by_name)
             for extra in sorted(json_slugs - folder_slugs):
                 errors.append(f"skills.json: unknown skill not found on disk: {extra}")
@@ -174,6 +214,38 @@ def main() -> int:
                     errors.append(f"skills.json: {slug} description out of sync with SKILL.md")
         else:
             errors.append("skills.json: root must be an object with a 'skills' array")
+
+    # Validate evals/trigger_cases.jsonl if present (or fail if missing)
+    trigger_count = 0
+    if not TRIGGER_CASES.is_file():
+        errors.append("evals/trigger_cases.jsonl: missing trigger evaluation fixture")
+    else:
+        for lineno, raw_line in enumerate(TRIGGER_CASES.read_text(encoding="utf-8").splitlines(), start=1):
+            raw_line = raw_line.strip()
+            if not raw_line:
+                continue
+            trigger_count += 1
+            try:
+                case = json.loads(raw_line)
+            except json.JSONDecodeError as exc:
+                errors.append(f"evals/trigger_cases.jsonl:{lineno}: invalid JSON ({exc})")
+                continue
+            if not isinstance(case, dict):
+                errors.append(f"evals/trigger_cases.jsonl:{lineno}: entry must be a JSON object")
+                continue
+            prompt = case.get("prompt")
+            expected = case.get("expected_skill")
+            if not isinstance(prompt, str) or not prompt.strip():
+                errors.append(f"evals/trigger_cases.jsonl:{lineno}: missing or empty 'prompt'")
+            if not isinstance(expected, str) or not expected.strip():
+                errors.append(f"evals/trigger_cases.jsonl:{lineno}: missing or empty 'expected_skill'")
+            elif expected not in folder_slugs:
+                errors.append(f"evals/trigger_cases.jsonl:{lineno}: unknown expected_skill {expected!r}")
+            rivals = case.get("rivals") or []
+            if isinstance(rivals, list):
+                for rival in rivals:
+                    if rival not in folder_slugs:
+                        errors.append(f"evals/trigger_cases.jsonl:{lineno}: unknown rival skill {rival!r}")
 
     # Pairwise Jaccard trigger-overlap check across all skill descriptions
     tokens = {slug: tokenize(desc) for slug, desc in descriptions.items()}
@@ -195,8 +267,10 @@ def main() -> int:
                 )
 
     print(
-        f"SKILLS={len(skill_dirs)} | MAX_LINES={max_lines_seen} | REFS_VERIFIED={ref_count} | "
-        f"MAX_JACCARD={max_jaccard:.3f} ({max_pair[0]} <-> {max_pair[1]}) | ERRORS={len(errors)}"
+        f"SKILLS={len(skill_dirs)} | MAX_LINES={max_lines_seen} | REFS={ref_count} | "
+        f"SCRIPT_REFS={script_count} | ASSET_REFS={asset_count} | PY_COMPILED={py_compiled} | "
+        f"TRIGGER_CASES={trigger_count} | MAX_JACCARD={max_jaccard:.3f} ({max_pair[0]} <-> {max_pair[1]}) | "
+        f"ERRORS={len(errors)}"
     )
     for err in errors:
         print(f"  FAIL: {err}")

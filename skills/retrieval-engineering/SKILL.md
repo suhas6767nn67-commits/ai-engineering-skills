@@ -59,3 +59,4 @@ python scripts/eval_retrieval.py --queries data/golden_queries.jsonl --modes den
 
 ## References
 - [Hybrid Search, RRF & Reranking Tuning Rubric](./references/retrieval-rubric.md)
+- [Offline Retrieval Evaluator (stdlib)](./scripts/eval_retrieval.py)

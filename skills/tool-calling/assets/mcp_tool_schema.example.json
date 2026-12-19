@@ -1,0 +1,51 @@
+{
+  "protocol_revision": "2025-11-25",
+  "notes": "Schemas stay inside the draft-07 / 2020-12 portable intersection for OTel GenAI compatibility.",
+  "tools": [
+    {
+      "name": "get_ticket_status",
+      "title": "Get Support Ticket Status",
+      "description": "Return sanitized status metadata for a support ticket scoped to the authenticated caller tenant.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "pattern": "^TKT-[0-9]{4,10}$",
+            "description": "Canonical ticket identifier."
+          }
+        },
+        "required": ["ticket_id"],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ticket_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "pending", "resolved", "closed"] },
+          "updated_at": { "type": "string" }
+        },
+        "required": ["ticket_id", "status", "updated_at"],
+        "additionalProperties": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "health.check",
+      "title": "Server Health Check",
+      "description": "Zero-argument liveness check demonstrating the recommended closed empty object schema.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "additionalProperties": false
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ]
+}

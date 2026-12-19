@@ -63,3 +63,4 @@ pytest tests/test_guardrails.py -v
 
 ## References
 - [OWASP LLM01:2025 Scenarios & Layered Rail Matrix](./references/owasp-llm01-checklist.md)
+- [OWASP LLM01:2025 Adversarial Test Fixture](./assets/owasp_llm01_cases.jsonl)

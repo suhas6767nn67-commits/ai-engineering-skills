@@ -67,3 +67,4 @@ dvc status
 
 ## References
 - [GitHub Actions AI Gate Config & Release Bundle Checklist](./references/cicd-checklist.md)
+- [Hardened Promptfoo PR Gate Template](./assets/validate-prompts.yml)

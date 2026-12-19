@@ -1,28 +1,41 @@
 # Release Notes
 
+## v1.1.0 — Executable Scripts, Asset Packs, Trigger Evals & Hardened CI
+
+Upgrades `ai-engineering-skills` from pure checklists/references to **executable, tested agent skills** with zero external dependencies for every bundled helper script.
+
+### Added in v1.1.0
+- **4 pure-stdlib Python CLI scripts** (zero `pip install` requirements, cross-platform):
+  - `skills/retrieval-engineering/scripts/eval_retrieval.py` — computes `recall@k`, `mrr@k`, `ndcg@k`, and RRF fusion across `dense`, `lexical`, `hybrid_rrf`, and `hybrid_rerank` JSONL fixtures.
+  - `skills/cost-optimization/scripts/calc_unit_cost.py` — computes `cost_per_successful_task` including `input`, `cache_read`, `cache_write`, `output`, `reasoning`, failed/retry spend, cache-hit ratio, and `--compare` baseline delta.
+  - `skills/fine-tuning-models/scripts/validate_dataset.py` — validates `messages`/`text` JSONL, roles, empty completions, EOS suffix, intra-split duplicates, train/val leakage, and length percentiles.
+  - `skills/latency-optimization/scripts/bench_latency.py` — `ThreadPoolExecutor` + `urllib.request` SSE streaming benchmark measuring `TTFT p50/p95`, `TPOT p50/p95`, `TOTAL p50/p95`, throughput RPS, error rate, and `--warm-prefix`.
+- **5 production `assets/` packs** linked directly from their respective `SKILL.md` files:
+  - `skills/cicd-for-ai/assets/validate-prompts.yml` — hardened `promptfoo-action` PR gate workflow.
+  - `skills/data-governance/assets/egress_policy.rego` — default-deny OPA/Rego AI data egress policy.
+  - `skills/observability/assets/sample_otel_trace.json` — valid OTel GenAI trace fixture with cache & reasoning tokens.
+  - `skills/tool-calling/assets/mcp_tool_schema.example.json` — portable MCP `2025-11-25` + `draft-07`-safe tool schema example.
+  - `skills/guardrails-safety/assets/owasp_llm01_cases.jsonl` — OWASP `LLM01:2025` adversarial test fixture pack (all 9 categories + benign control).
+- **Trigger evaluation fixture:** `evals/trigger_cases.jsonl` (`32` realistic competing-pair prompts spanning all 28 skills).
+- **Real smoke-test suite:** `tests/test_scripts.py` (stdlib `unittest`) executing all 4 scripts via `subprocess.run` against temp fixtures and a live local `ThreadingHTTPServer` SSE mock.
+
+### Hardened in v1.1.0
+- `scripts/validate_skills.py` now also enforces:
+  - Every `scripts/...` and `assets/...` reference inside any `SKILL.md` resolves to an existing non-empty file inside that skill folder (no broken promises or path traversal).
+  - Every bundled `skills/**/scripts/*.py` passes `py_compile`.
+  - Every row in `evals/trigger_cases.jsonl` contains valid JSON with non-empty `prompt` and valid `expected_skill` (and `rivals`) matching `skills/`.
+- `.github/workflows/validate-skills.yml` now triggers on `evals/**` and `tests/**` and runs `python -m unittest discover -s tests -v`.
+
+---
+
 ## v1.0.0 — 28 Portable AI Engineering Agent Skills (Multi-Harness Edition)
 
 Initial public release of [`suhas6767nn67-commits/ai-engineering-skills`](https://github.com/suhas6767nn67-commits/ai-engineering-skills): **28 production-grade, vendor-neutral Agent Skills** packaged with thin zero-duplication manifests for **Antigravity, Gemini CLI, Claude Code, Cursor, Codex CLI, Copilot CLI, and OpenCode**, backed by automated GitHub Actions CI validation.
-
-### Highlights
-- **28 complete skills** (`skills/<slug>/SKILL.md` + `skills/<slug>/references/*.md` — 56 skill files, each `SKILL.md` <= 120 lines).
-- **Zero trigger collisions** (automated pairwise Jaccard check strictly `< 0.30` across all 378 pairs).
-- **Multi-harness native packaging**: root `AGENTS.md`, `GEMINI.md`, machine-readable `skills.json`, `gemini-extension.json`, `.claude-plugin/plugin.json`, and `.cursor-plugin/plugin.json` pointing straight to `./skills`.
-- **Automated CI validation**: `scripts/validate_skills.py` + `.github/workflows/validate-skills.yml` checking YAML frontmatter (`name`, `description`, `license: MIT`), folder-slug match, all 8 required sections, line budget (`<= 120`), `./references/` links, `skills.json` sync, trigger overlap, and zero hardcoded personal paths.
 
 ### The 4 Skill Pillars (28 Skills Total)
 1. **LLM Interface, Contracts & Customization (7):** `prompt-engineering`, `calling-llm-apis`, `building-chatbots`, `using-langchain`, `fine-tuning-models`, `structured-outputs`, `tool-calling`
 2. **Data, Retrieval, Context & Governance (7):** `data-pipelines`, `vector-databases`, `rag-basics`, `retrieval-engineering`, `context-engineering`, `data-governance`, `human-in-the-loop`
 3. **Agents, Safety, Evaluation & Architecture (7):** `ai-agents`, `agent-orchestration`, `guardrails-safety`, `security`, `model-evaluation`, `cicd-for-ai`, `system-design`
 4. **Routing, Performance, Reliability & Infrastructure (7):** `model-routing`, `latency-optimization`, `cost-optimization`, `reliability-engineering`, `observability`, `production-monitoring`, `ai-infrastructure`
-
-### Quick Install
-```bash
-# GitHub CLI
-gh skill install suhas6767nn67-commits/ai-engineering-skills retrieval-engineering
-
-# Skills CLI
-npx skills add suhas6767nn67-commits/ai-engineering-skills
-```
 
 Released under the [MIT License](./LICENSE).

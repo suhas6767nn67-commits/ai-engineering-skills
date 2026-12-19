@@ -63,3 +63,4 @@ pytest tests/test_tool_contracts.py -v
 
 ## References
 - [MCP 2025-11-25 & OTel Tool Contract Checklist](./references/tool-contract-checklist.md)
+- [Portable MCP Tool Schema Example](./assets/mcp_tool_schema.example.json)

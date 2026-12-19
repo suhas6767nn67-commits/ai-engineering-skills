@@ -61,3 +61,4 @@ python -c "from peft import PeftModel; print('Adapter import OK')"
 
 ## References
 - [LoRA / QLoRA & Dataset Readiness Checklist](./references/finetuning-checklist.md)
+- [JSONL Dataset Validator (stdlib)](./scripts/validate_dataset.py)

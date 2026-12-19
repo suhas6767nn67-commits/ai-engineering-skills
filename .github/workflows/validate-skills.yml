@@ -8,6 +8,8 @@ on:
     paths:
       - "skills/**"
       - "skills.json"
+      - "evals/**"
+      - "tests/**"
       - "templates/**"
       - "scripts/validate_skills.py"
       - ".github/workflows/validate-skills.yml"
@@ -33,3 +35,6 @@ jobs:
 
       - name: Run skill validation suite
         run: python scripts/validate_skills.py
+
+      - name: Run bundled script smoke tests (stdlib unittest)
+        run: python -m unittest discover -s tests -v

@@ -13,18 +13,22 @@ Every skill follows a strict, non-overlapping contract ([`templates/SKILL.templa
 ├── skills/                         # 28 self-contained Agent Skills
 │   └── <skill-slug>/
 │       ├── SKILL.md                # Trigger frontmatter + imperative workflow + verification
-│       └── references/             # Deep checklists, rubrics, schemas & edge-case rules
+│       ├── references/             # Deep checklists, rubrics, schemas & edge-case rules
+│       ├── scripts/                # Pure-stdlib executable CLI helpers (where deterministic code wins)
+│       └── assets/                 # Production policy, schema, workflow & fixture templates
 ├── skills.json                     # Machine-readable catalog of all 28 skills (CI-verified)
+├── evals/trigger_cases.jsonl       # 32 competing-pair trigger evaluation prompts
+├── tests/test_scripts.py           # Stdlib unittest suite executing all bundled scripts
 ├── AGENTS.md                       # Root entry instructions for autonomous coding agents
 ├── GEMINI.md                       # Root entry instructions for Gemini / Antigravity
 ├── gemini-extension.json           # Gemini CLI extension manifest -> ./skills
 ├── .claude-plugin/plugin.json      # Claude Code plugin manifest -> ./skills
 ├── .cursor-plugin/plugin.json      # Cursor plugin manifest -> ./skills
 ├── templates/SKILL.template.md     # Master SKILL.md authoring contract
-├── scripts/validate_skills.py      # Automated frontmatter, link, overlap & sync validator
+├── scripts/validate_skills.py      # Frontmatter, link, script/asset, eval & overlap validator
 ├── .github/workflows/
-│   └── validate-skills.yml         # CI workflow validating every push & PR
-├── RELEASE-NOTES.md                # Release history (v1.0.0)
+│   └── validate-skills.yml         # CI workflow running validator + unittest on every push & PR
+├── RELEASE-NOTES.md                # Release history (v1.1.0)
 ├── LICENSE                         # MIT License
 └── README.md                       # Catalog & multi-harness installation guide
 ```
@@ -162,9 +166,10 @@ See [`skills.json`](./skills.json) for the machine-readable catalog. Every skill
 1. Copy [`templates/SKILL.template.md`](./templates/SKILL.template.md) to `skills/<new-slug>/SKILL.md` (include `license: MIT` and keep `<= 120` lines).
 2. Place bulky rubrics/schemas in `skills/<new-slug>/references/`.
 3. Update `skills.json` and `README.md`.
-4. Run validation locally before opening a PR:
+4. Run validation and bundled script smoke tests locally before opening a PR:
    ```bash
    python scripts/validate_skills.py
+   python -m unittest discover -s tests -v
    ```
 
 ## License

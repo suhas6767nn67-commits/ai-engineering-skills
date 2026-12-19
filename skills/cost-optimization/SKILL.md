@@ -63,3 +63,4 @@ pytest tests/test_cost_controls.py -v
 
 ## References
 - [Unit Economics, Caching Safety & Batch API Checklist](./references/cost-checklist.md)
+- [Unit Cost Calculator (stdlib)](./scripts/calc_unit_cost.py)

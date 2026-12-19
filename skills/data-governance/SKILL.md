@@ -60,3 +60,4 @@ pytest tests/test_data_governance.py -v
 
 ## References
 - [AI Data Map, OpenLineage & PII Governance Checklist](./references/governance-checklist.md)
+- [Default-Deny OPA/Rego AI Egress Policy](./assets/egress_policy.rego)

@@ -1,0 +1,42 @@
+name: Prompt Eval Gate
+
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "promptfooconfig.yaml"
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "Single base git ref to compare against (no ranges)"
+        required: false
+        default: "main"
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Promptfoo PR Evaluation
+        uses: promptfoo/promptfoo-action@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          config: promptfooconfig.yaml
+          prompts: prompts/**/*.yaml
+          no-share: "true"
+          no-cache: "true"
+          fail-on-threshold: "85"
+          repeat: "3"
+          repeat-min-pass: "2"
+          max-concurrency: "4"
+          workflow-base: ${{ github.event.inputs.base || 'main' }}
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
